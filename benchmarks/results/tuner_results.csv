@@ -1,0 +1,5 @@
+trial_id,quantization,batch_size,max_new_tokens,use_compile,tokens_per_sec,p95_latency_ms,mean_ttft_ms,peak_memory_mb,quality_retention_pct,quality_drop_pct,feasible,status,notes
+trial_2_none_b2_t32_c0,none,2,32,False,12.742,5305.696,226.899,1985.777,100.0,0.0,True,measured,
+trial_1_none_b1_t32_c0,none,1,32,False,2.144,16389.957,1669.084,4280.234,100.0,0.0,True,measured,
+trial_4_int8_dynamic_b2_t32_c0,int8_dynamic,2,32,False,16.144,4027.82,167.433,2298.074,23.53,76.47,False,measured,
+trial_3_int8_dynamic_b1_t32_c0,int8_dynamic,1,32,False,2.854,11832.663,1016.935,2445.715,31.46,68.54,False,measured,

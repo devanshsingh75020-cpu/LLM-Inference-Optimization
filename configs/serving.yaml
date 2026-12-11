@@ -1,0 +1,22 @@
+run_name: serving
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+dtype: float32
+seed: 42
+log_level: INFO
+
+optimization:
+  mode: continuous_batch
+  use_kv_cache: true
+  quantization: none
+  batch_size: 4
+  continuous_batching: true
+  use_compile: false
+  use_sdpa: true
+
+serving:
+  host: 127.0.0.1
+  port: 8000
+  max_batch_size: 4
+  poll_interval_ms: 10
+  max_queue_size: 64

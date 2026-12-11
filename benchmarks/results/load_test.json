@@ -1,0 +1,26 @@
+[
+  {
+    "concurrency": 1,
+    "total_requests": 2,
+    "successful_requests": 2,
+    "total_tokens": 32,
+    "wall_time_s": 11.106,
+    "throughput_tok_per_s": 2.881,
+    "requests_per_s": 0.18,
+    "mean_ttft_ms": 673.376,
+    "p50_latency_ms": 5552.635,
+    "p95_latency_ms": 5720.775
+  },
+  {
+    "concurrency": 2,
+    "total_requests": 2,
+    "successful_requests": 2,
+    "total_tokens": 32,
+    "wall_time_s": 7.017,
+    "throughput_tok_per_s": 4.56,
+    "requests_per_s": 0.285,
+    "mean_ttft_ms": 716.811,
+    "p50_latency_ms": 7011.992,
+    "p95_latency_ms": 7012.835
+  }
+]

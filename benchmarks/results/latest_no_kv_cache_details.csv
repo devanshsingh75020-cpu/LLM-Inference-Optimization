@@ -1,0 +1,7 @@
+prompt_id,category,prompt_tokens,generated_tokens,ttft_ms,total_latency_ms,tokens_per_sec,peak_memory_mb
+short_1,short,15,32,483.583,35614.066,0.899,2329.566
+medium_1,medium,57,32,1713.323,26540.79,1.206,2410.113
+long_1,long,248,32,729.019,63411.5,0.505,2481.18
+short_1,short,15,32,633.687,32062.961,0.998,2382.086
+medium_1,medium,57,32,1857.075,54661.596,0.585,2430.863
+long_1,long,248,32,4118.526,126319.465,0.253,2688.379

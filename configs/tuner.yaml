@@ -1,0 +1,31 @@
+run_name: tuner
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+dtype: float32
+seed: 42
+log_level: INFO
+
+optimization:
+  mode: baseline
+  use_kv_cache: true
+  use_sdpa: true
+
+benchmark:
+  prompts_path: benchmarks/prompts.json
+  categories: [short, medium]
+  max_prompts_per_category: 1
+  warmup_runs: 1
+  num_runs: 2
+  max_new_tokens: 32
+  do_sample: false
+  output_dir: benchmarks/results
+  compute_perplexity: true
+
+tuner:
+  quantizations: [none, int8_dynamic]
+  batch_sizes: [1, 2]
+  max_new_tokens_options: [32]
+  compile_options: [false]
+  objective: maximize_throughput
+  max_quality_drop_pct: 2.0
+  best_config_output: configs/best_tuned.yaml

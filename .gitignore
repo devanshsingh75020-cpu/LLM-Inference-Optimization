@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Hugging Face / model caches
+.cache/
+*.safetensors
+*.bin
+*.pt
+
+# Generated benchmark outputs & logs (keep sample/summary results as needed)
+*.log
+.DS_Store
+Thumbs.db

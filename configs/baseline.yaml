@@ -1,0 +1,27 @@
+run_name: baseline
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+dtype: float32
+seed: 42
+log_level: INFO
+
+optimization:
+  mode: baseline
+  use_kv_cache: true
+  quantization: none
+  batch_size: 1
+  continuous_batching: false
+  use_compile: false
+  use_sdpa: true
+
+benchmark:
+  prompts_path: benchmarks/prompts.json
+  categories: [short, medium, long]
+  max_prompts_per_category: 1
+  warmup_runs: 2
+  num_runs: 2
+  max_new_tokens: 32
+  temperature: 0.0
+  do_sample: false
+  output_dir: benchmarks/results
+  compute_perplexity: true

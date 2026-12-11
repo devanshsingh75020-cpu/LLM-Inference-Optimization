@@ -1,0 +1,44 @@
+{
+  "short": [
+    {
+      "id": "short_1",
+      "prompt": "Explain what a KV cache is in transformer inference in two concise sentences."
+    },
+    {
+      "id": "short_2",
+      "prompt": "Write a Python function to compute the nth Fibonacci number iteratively."
+    },
+    {
+      "id": "short_3",
+      "prompt": "List three differences between latency and throughput in LLM serving."
+    }
+  ],
+  "medium": [
+    {
+      "id": "medium_1",
+      "prompt": "You are designing an inference service for a 7B parameter language model serving 50 concurrent users. Explain the trade-offs between dynamic batching, INT8 quantization, and speculative decoding, focusing on time-to-first-token (TTFT), inter-token latency, and memory bandwidth utilization."
+    },
+    {
+      "id": "medium_2",
+      "prompt": "Compare autoregressive decoding with and without key-value caching. Derive the per-step attention compute complexity for sequence length N and explain why memory bandwidth rather than FLOPs becomes the primary bottleneck during the decode phase."
+    },
+    {
+      "id": "medium_3",
+      "prompt": "Write a clean Python class implementing a thread-safe token bucket rate limiter with refill rate and burst capacity, and include a brief usage example."
+    }
+  ],
+  "long": [
+    {
+      "id": "long_1",
+      "prompt": "Read the following architectural notes and produce a structured engineering summary.\n\nModern large language model inference consists of two distinct phases: prefill and decode. During prefill, the entire user prompt of length P tokens is processed in parallel through every transformer layer. Because all query, key, and value projections for the P tokens are computed simultaneously via large matrix-matrix multiplications (GEMMs), the prefill phase is typically compute-bound on modern accelerators and scales with prompt length. Its primary user-visible metric is Time-To-First-Token (TTFT).\n\nDuring the subsequent decode phase, tokens are generated strictly one at a time in an autoregressive loop. At step t, the model processes only a single newly generated token, multiplying its hidden state against weight matrices and attending over all P + t cached key and value vectors. Because arithmetic intensity (FLOPs per byte loaded from memory) is very low for matrix-vector operations (GEMVs), decode is heavily memory-bandwidth-bound. Increasing batch size improves hardware utilization by amortizing weight loads across multiple concurrent sequences, though at the cost of larger KV-cache memory footprints and potential queuing delay.\n\nSummarize the key bottlenecks of both phases and recommend three concrete optimizations."
+    },
+    {
+      "id": "long_2",
+      "prompt": "Analyze the following deployment scenario in detail.\n\nA fintech team runs an internal code-review assistant using an instruction-tuned transformer model on CPU nodes during off-peak hours and single L4 GPUs during peak hours. Users complain about slow initial responses on 1,500-token pull request diffs, while the platform team sees GPU memory fragmentation when mixing short chat queries with long diff reviews. Additionally, p95 latency spikes whenever several long prompts arrive simultaneously and block shorter requests behind them in static batches.\n\nPropose a concrete optimization plan covering: (1) prefill latency reduction, (2) KV-cache memory management and batching strategy, (3) precision/quantization choices for both CPU and GPU targets, and (4) metrics and SLO alerts to monitor in production."
+    },
+    {
+      "id": "long_3",
+      "prompt": "Below is a simplified training and evaluation log from an experiment comparing quantization methods on a compact language model.\n\nRun A (FP32 baseline): model_size=1.98GB, ppl=12.41, ttft=185ms, decode_tps=14.2 tok/s, p95_latency=3.58s.\nRun B (Dynamic INT8): model_size=0.64GB, ppl=12.58, ttft=140ms, decode_tps=24.8 tok/s, p95_latency=2.10s.\nRun C (NF4 4-bit): model_size=0.41GB, ppl=13.95, ttft=162ms, decode_tps=21.1 tok/s, p95_latency=2.45s.\n\nEvaluate these three configurations assuming an SLO that caps perplexity degradation at 2% relative to FP32 while maximizing decode throughput, and explain which configuration wins and why."
+    }
+  ]
+}

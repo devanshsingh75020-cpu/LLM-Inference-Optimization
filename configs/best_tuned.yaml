@@ -1,0 +1,51 @@
+run_name: best_trial_2_none_b2_t32_c0
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+dtype: float32
+seed: 42
+log_level: INFO
+optimization:
+  mode: continuous_batch
+  use_kv_cache: true
+  quantization: none
+  batch_size: 2
+  continuous_batching: true
+  draft_model_name: null
+  speculative_k: 4
+  use_compile: false
+  compile_mode: default
+  use_sdpa: true
+benchmark:
+  prompts_path: benchmarks/prompts.json
+  categories:
+  - short
+  - medium
+  max_prompts_per_category: 1
+  warmup_runs: 1
+  num_runs: 2
+  max_new_tokens: 32
+  temperature: 0.0
+  do_sample: false
+  output_dir: benchmarks/results
+  baseline_results_path: benchmarks\results\latest_tuner_baseline.json
+  compute_perplexity: true
+serving:
+  host: 127.0.0.1
+  port: 8000
+  max_batch_size: 4
+  poll_interval_ms: 10
+  max_queue_size: 64
+tuner:
+  quantizations:
+  - none
+  - int8_dynamic
+  batch_sizes:
+  - 1
+  - 2
+  max_new_tokens_options:
+  - 32
+  compile_options:
+  - false
+  objective: maximize_throughput
+  max_quality_drop_pct: 2.0
+  best_config_output: configs/best_tuned.yaml

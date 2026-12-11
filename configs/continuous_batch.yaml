@@ -1,0 +1,24 @@
+run_name: continuous_batch
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cpu
+dtype: float32
+seed: 42
+log_level: INFO
+
+optimization:
+  mode: continuous_batch
+  use_kv_cache: true
+  batch_size: 3
+  continuous_batching: true
+  use_sdpa: true
+
+benchmark:
+  prompts_path: benchmarks/prompts.json
+  categories: [short, medium, long]
+  max_prompts_per_category: 1
+  warmup_runs: 2
+  num_runs: 2
+  max_new_tokens: 32
+  do_sample: false
+  output_dir: benchmarks/results
+  compute_perplexity: true

@@ -1,0 +1,23 @@
+run_name: quant_4bit_gpu
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+device: cuda
+dtype: float16
+seed: 42
+log_level: INFO
+
+optimization:
+  mode: quant_4bit
+  use_kv_cache: true
+  quantization: int4_bnb
+  use_sdpa: true
+
+benchmark:
+  prompts_path: benchmarks/prompts.json
+  categories: [short, medium, long]
+  max_prompts_per_category: 2
+  warmup_runs: 1
+  num_runs: 3
+  max_new_tokens: 48
+  do_sample: false
+  output_dir: benchmarks/results
+  compute_perplexity: true
